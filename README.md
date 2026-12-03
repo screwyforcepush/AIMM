@@ -11,10 +11,16 @@ The AIMM Assessment Application leverages advanced AI algorithms to analyze resp
 To use the AIMM Assessment Application, follow these steps:
 
 1. Clone the repository to your local machine.
-2. Change the assistant_key variable to point to you OAI assistant.
-3. Install the required dependencies by running `npm install`.
-4. Start the application by executing `npm run dev`.
-5. Open your web browser and navigate to `http://localhost:3000` to access the application.
+2. Install the locked dependencies by running `npm ci`.
+3. Set `OPENAI_API_KEY` in `.env.local` or in the server environment. Optionally set `OPENAI_MODEL` to override the default `gpt-6.1-terra`.
+4. Start the application with `npm run dev`.
+5. Open `http://localhost:3000` and type **Begin** in the assessment chat.
+
+## OpenAI integration
+
+The assessment streams replies from the OpenAI Responses API. [The assessment instructions](app/api/assessment/instructions.ts) are versioned with the app, and each turn uses the last completed response to preserve context. Refreshing the page starts a new assessment. The radar chart uses the six scores and business name returned in the assessment reply.
+
+For an existing deployment, keep the server-side API key and remove any Assistant ID configuration. The analytics dashboard continues to read its bundled historical data. Previous live assessment sessions need to start again.
 
 ## Using the Application
 
