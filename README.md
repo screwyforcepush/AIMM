@@ -11,7 +11,7 @@ The AIMM Assessment Application leverages advanced AI algorithms to analyze resp
 To use the AIMM Assessment Application, follow these steps:
 
 1. Clone the repository to your local machine.
-2. Install the locked dependencies by running `npm ci`.
+2. Use Node.js 24 and install the locked dependencies by running `npm ci`.
 3. Set `OPENAI_API_KEY` in `.env.local` or in the server environment. Optionally set `OPENAI_MODEL` to override the default `gpt-6.1-terra`.
 4. Start the application with `npm run dev`.
 5. Open `http://localhost:3000` and type **Begin** in the assessment chat.
